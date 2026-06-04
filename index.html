@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>From Vishal, With Love 🌹</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#06000f;overflow-x:hidden;font-family:'Playfair Display',serif;}
+canvas{position:fixed;top:0;left:0;z-index:0;pointer-events:none;}
+.wrap{position:relative;z-index:10;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:2rem 1rem 5rem;}
+.from-tag{font-family:'Dancing Script',cursive;font-size:clamp(1rem,2.8vw,1.3rem);color:#ffaadd;text-align:center;letter-spacing:0.18em;margin-bottom:0.5rem;opacity:0.85;animation:fadein 1.5s ease-in;}
+@keyframes fadein{from{opacity:0;transform:translateY(-8px);}to{opacity:0.85;transform:translateY(0);}}
+.names{font-family:'Dancing Script',cursive;font-size:clamp(2.2rem,7vw,4rem);color:#fff;text-shadow:0 0 30px #ff3088,0 0 70px #ff008866;animation:glow 2.5s ease-in-out infinite alternate;letter-spacing:0.05em;text-align:center;}
+.heart-sym{font-size:clamp(1.4rem,4vw,2.2rem);display:inline-block;animation:hb 1.2s ease-in-out infinite;color:#ff3088;filter:drop-shadow(0 0 12px #ff3088);}
+@keyframes hb{0%,100%{transform:scale(1);}50%{transform:scale(1.3);}}
+@keyframes glow{from{text-shadow:0 0 20px #ff3088,0 0 40px #ff008866;}to{text-shadow:0 0 50px #ffaadd,0 0 100px #ff3088cc;}}
+.tagline{font-family:'Dancing Script',cursive;font-size:clamp(1rem,2.8vw,1.4rem);color:#ffaad4;margin-top:0.5rem;text-align:center;}
+.heart-wrap{margin:1.2rem auto;width:130px;height:130px;display:flex;align-items:center;justify-content:center;}
+.heart-svg{width:120px;height:120px;animation:floatY 3s ease-in-out infinite;filter:drop-shadow(0 0 25px #ff3088) drop-shadow(0 0 60px #ff008855);}
+@keyframes floatY{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-14px) scale(1.05);}}
+.card{background:linear-gradient(135deg,rgba(255,255,255,0.07) 0%,rgba(255,48,136,0.13) 100%);border:1px solid rgba(255,48,136,0.35);border-radius:28px;padding:1.8rem 2rem;max-width:520px;width:100%;text-align:center;backdrop-filter:blur(14px);box-shadow:0 8px 60px rgba(255,48,136,0.18),inset 0 1px 0 rgba(255,255,255,0.12);margin:0.8rem 0;animation:riseUp 1.4s ease-out both;}
+@keyframes riseUp{from{opacity:0;transform:translateY(55px);}to{opacity:1;transform:translateY(0);}}
+.card-emoji{font-size:2.2rem;margin-bottom:0.5rem;display:block;}
+.card-title{font-family:'Dancing Script',cursive;font-size:clamp(1.4rem,4vw,2rem);color:#ff80c0;margin-bottom:0.9rem;text-shadow:0 0 20px #ff308888;}
+.card-text{font-size:clamp(0.95rem,2.3vw,1.08rem);color:#ffe0ef;line-height:2;font-style:italic;}
+.hl{color:#ff80c0;font-style:normal;font-weight:700;text-shadow:0 0 15px #ff3088;}
+.big-sorry{font-family:'Dancing Script',cursive;font-size:clamp(2rem,6vw,3rem);color:#ff3088;display:block;margin:0.8rem 0;animation:glow 2s ease-in-out infinite alternate;}
+.quote-card{max-width:520px;width:100%;margin:0.8rem 0;text-align:center;padding:1.5rem 2rem;border-left:3px solid #ff3088;border-right:3px solid #ff3088;background:linear-gradient(135deg,rgba(255,48,136,0.06),rgba(255,48,136,0.12));border-radius:16px;}
+.quote-text{font-family:'Dancing Script',cursive;font-size:clamp(1.1rem,3.5vw,1.55rem);color:#ffddee;line-height:1.75;}
+.section-title{font-family:'Dancing Script',cursive;font-size:clamp(1.4rem,4.5vw,2.3rem);color:#fff;text-align:center;margin:1.8rem 0 0.3rem;text-shadow:0 0 30px #ff3088;animation:glow 2s ease-in-out infinite alternate;}
+.section-sub{color:#ffb3d9;text-align:center;font-size:clamp(0.85rem,2vw,1rem);margin-bottom:1.2rem;font-style:italic;}
+.promises{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:0.9rem;max-width:520px;width:100%;margin:0.3rem 0 1.2rem;}
+.promise{background:linear-gradient(135deg,rgba(255,255,255,0.05),rgba(255,48,136,0.11));border:1px solid rgba(255,48,136,0.28);border-radius:20px;padding:1.1rem 0.9rem;text-align:center;transition:transform 0.3s,box-shadow 0.3s;}
+.promise:hover{transform:translateY(-6px) scale(1.04);box-shadow:0 12px 40px rgba(255,48,136,0.35);}
+.promise-icon{font-size:1.8rem;margin-bottom:0.4rem;display:block;}
+.promise-text{color:#ffe0ef;font-size:0.88rem;line-height:1.7;font-style:italic;}
+.timeline{max-width:520px;width:100%;margin:0.5rem 0 1.5rem;display:flex;flex-direction:column;gap:0.8rem;}
+.tl-item{display:flex;align-items:flex-start;gap:1rem;background:linear-gradient(135deg,rgba(255,255,255,0.05),rgba(255,48,136,0.1));border:1px solid rgba(255,48,136,0.22);border-radius:18px;padding:1rem 1.2rem;text-align:left;}
+.tl-dot{width:36px;height:36px;min-width:36px;border-radius:50%;background:linear-gradient(135deg,#ff3088,#ff80c0);display:flex;align-items:center;justify-content:center;font-size:1.1rem;box-shadow:0 0 15px rgba(255,48,136,0.45);}
+.tl-text{color:#ffe0ef;font-size:0.9rem;line-height:1.75;font-style:italic;}
+.tl-text strong{color:#ff80c0;font-style:normal;}
+.sign-off{max-width:520px;width:100%;margin:1rem 0;text-align:right;padding:1.5rem 2rem;background:linear-gradient(135deg,rgba(255,255,255,0.05),rgba(255,48,136,0.1));border:1px solid rgba(255,48,136,0.25);border-radius:20px;}
+.sign-text{font-family:'Dancing Script',cursive;font-size:clamp(1rem,3vw,1.4rem);color:#ffb3d9;line-height:1.9;}
+.sign-name{font-family:'Dancing Script',cursive;font-size:clamp(1.4rem,4vw,2rem);color:#ff80c0;text-shadow:0 0 20px #ff3088;display:block;margin-top:0.5rem;}
+.btn-wrap{text-align:center;margin:1.5rem 0 0.5rem;display:flex;flex-direction:column;align-items:center;gap:0.7rem;}
+.yes-btn{border:none;border-radius:50px;padding:1.1rem 2.8rem;color:#fff;font-size:1.1rem;font-family:'Dancing Script',cursive;cursor:pointer;letter-spacing:0.1em;transition:all 0.3s;width:270px;}
+.btn-primary{background:linear-gradient(135deg,#ff3088,#ff80c0);box-shadow:0 4px 30px rgba(255,48,136,0.6);animation:btnPulse 2s ease-in-out infinite;}
+@keyframes btnPulse{0%,100%{box-shadow:0 4px 30px rgba(255,48,136,0.5);}50%{box-shadow:0 4px 60px rgba(255,48,136,1);}}
+.btn-secondary{background:linear-gradient(135deg,#7a3090,#c070d0);box-shadow:0 4px 20px rgba(120,48,160,0.5);}
+.yes-btn:hover{transform:scale(1.08) translateY(-3px);}
+.response{display:none;text-align:center;margin-top:1.2rem;padding:1.8rem 1.5rem;background:linear-gradient(135deg,rgba(255,255,255,0.07),rgba(255,48,136,0.15));border:1px solid rgba(255,48,136,0.45);border-radius:24px;max-width:520px;width:100%;}
+.response-text{font-family:'Dancing Script',cursive;font-size:clamp(1.5rem,5vw,2.2rem);color:#ff80c0;text-shadow:0 0 30px #ff3088;animation:glow 1.5s ease-in-out infinite alternate;}
+.response-sub{color:#ffb3d9;font-size:0.98rem;margin-top:0.8rem;line-height:1.8;font-style:italic;}
+.footer{font-family:'Dancing Script',cursive;font-size:clamp(1rem,3vw,1.7rem);color:rgba(255,170,212,0.3);text-align:center;margin-top:3rem;letter-spacing:0.1em;}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="wrap">
+
+  <div class="from-tag">✦ From Vishal ✦</div>
+  <div class="names">I <span class="heart-sym">♥</span> You, Ishika</div>
+  <div class="tagline">Some feelings are too big for words… so I made this 🌹</div>
+
+  <div class="heart-wrap">
+    <svg class="heart-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="hg" cx="38%" cy="28%">
+          <stop offset="0%" stop-color="#ffaadd"/>
+          <stop offset="45%" stop-color="#ff3088"/>
+          <stop offset="100%" stop-color="#7a003a"/>
+        </radialGradient>
+      </defs>
+      <path d="M60 100 C60 100 12 65 12 36 C12 18 30 6 48 12 C54 14 57 18 60 22 C63 18 66 14 72 12 C90 6 108 18 108 36 C108 65 60 100 60 100Z" fill="url(#hg)"/>
+      <ellipse cx="45" cy="32" rx="13" ry="9" fill="rgba(255,255,255,0.28)" transform="rotate(-35,45,32)"/>
+    </svg>
+  </div>
+
+  <div class="card" style="animation-delay:0.1s;">
+    <span class="card-emoji">💌</span>
+    <div class="card-title">Please Read This, Ishika…</div>
+    <p class="card-text">
+      I know you are hurt. I know you are angry. And I know you have every right to feel that way.<br><br>
+      But before you close this, I am asking for just <span class="hl">five minutes</span> of your time.
+      Not to argue. Not to make excuses. Just to let you feel how much you truly mean to me. 🌸
+    </p>
+  </div>
+
+  <div class="card" style="animation-delay:0.25s;">
+    <span class="card-emoji">🙏</span>
+    <div class="card-title">I Was Wrong. Completely.</div>
+    <p class="card-text">
+      Whatever happened between us — <span class="hl">I take full responsibility.</span>
+      I should have been calmer. I should have listened more. I should have put your feelings first.<br><br>
+      I am not here to defend myself.
+      I am here to look you in the eye — even through a screen — and say with everything I have:
+      <span class="big-sorry">I Am Deeply Sorry 💔</span>
+      You deserved so much better from me, and I know it with my whole heart.
+    </p>
+  </div>
+
+  <div class="card" style="animation-delay:0.4s;">
+    <span class="card-emoji">🫀</span>
+    <div class="card-title">What I Feel — Honestly</div>
+    <p class="card-text">
+      Ishika, the thought of losing you genuinely <span class="hl">scares me.</span>
+      Not because I am desperate — but because you are someone who made my life so much brighter
+      just by being in it.<br><br>
+      You are kind. You are strong. You are the kind of person who stays in someone's mind
+      long after they stop talking. <span class="hl">You stayed in mine.</span><br><br>
+      I never showed you enough how much I care. That was my biggest mistake.
+      I am ready to spend every day making up for it. 🌟
+    </p>
+  </div>
+
+  <div class="card" style="animation-delay:0.55s;">
+    <span class="card-emoji">🌧️</span>
+    <div class="card-title">If Your Heart Is Saying No…</div>
+    <p class="card-text">
+      I respect you too much to pressure you. Your choice is yours and I will always honour it.<br><br>
+      But I want you to know — <span class="hl">this fight is not who we are.</span>
+      One storm does not define an entire sky. And what we had on every ordinary
+      day before this was something <span class="hl">genuinely beautiful.</span><br><br>
+      Do not let one hard moment erase every good one.
+      Give us — give <span class="hl">yourself</span> — a chance to feel that again. 🌈
+    </p>
+  </div>
+
+  <div class="quote-card">
+    <div class="quote-text">"The strongest relationships are not the ones that never break — they are the ones where two people choose to fix what broke, together." 🌹</div>
+  </div>
+
+  <div class="card" style="animation-delay:0.7s;">
+    <span class="card-emoji">💍</span>
+    <div class="card-title">We Will Stay Forever, Ishika</div>
+    <p class="card-text">
+      One day — when all the storms are behind us — you will be the
+      <span class="hl">happiest wife</span> in this entire world.<br><br>
+      And I give you my word — not a promise made in emotion,
+      but a promise made in complete, quiet, steady love.<br><br>
+      I will take care of that. Every single day. 🌹<br><br>
+      <em style="color:#ff80c0;font-size:1.15em;">"You and me, Ishika. Through everything. Always." 💕</em>
+    </p>
+  </div>
+
+  <div class="section-title">Our Story 💫</div>
+  <div class="section-sub">Every chapter matters — especially this one</div>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-dot">🌟</div><div class="tl-text"><strong>When it started</strong> — The moment I knew you were not just someone special. You were someone irreplaceable.</div></div>
+    <div class="tl-item"><div class="tl-dot">😊</div><div class="tl-text"><strong>Every good moment</strong> — The laughter, the comfort, the feeling of being truly understood. All of that was real.</div></div>
+    <div class="tl-item"><div class="tl-dot">🌧️</div><div class="tl-text"><strong>This hard chapter</strong> — Not the end of our story. Just the part where I prove how much I truly care.</div></div>
+    <div class="tl-item"><div class="tl-dot">🌱</div><div class="tl-text"><strong>A fresh start</strong> — Two people who choose each other again, stronger and more honest than before.</div></div>
+    <div class="tl-item"><div class="tl-dot">💍</div><div class="tl-text"><strong>Forever</strong> — You as the happiest person alive, and me by your side. That is the only future I want.</div></div>
+  </div>
+
+  <div class="section-title">My Promises To You 🌸</div>
+  <div class="section-sub">Not just words. A commitment for life.</div>
+  <div class="promises">
+    <div class="promise"><span class="promise-icon">🛡️</span><div class="promise-text">I will never let my ego come before your feelings again.</div></div>
+    <div class="promise"><span class="promise-icon">👂</span><div class="promise-text">I will listen — truly listen — before I ever speak.</div></div>
+    <div class="promise"><span class="promise-icon">🌅</span><div class="promise-text">Every morning I will choose to love you better than the day before.</div></div>
+    <div class="promise"><span class="promise-icon">😊</span><div class="promise-text">Your happiness will always be my first priority, every single day.</div></div>
+    <div class="promise"><span class="promise-icon">🤝</span><div class="promise-text">I will be patient, gentle and the partner you truly deserve.</div></div>
+    <div class="promise"><span class="promise-icon">🌧️</span><div class="promise-text">On your hardest days I will be your shelter, not another storm.</div></div>
+    <div class="promise"><span class="promise-icon">💍</span><div class="promise-text">One day I will make you the most loved and happiest wife in the world.</div></div>
+    <div class="promise"><span class="promise-icon">♾️</span><div class="promise-text">You and me — together, always, no matter what life brings.</div></div>
+  </div>
+
+  <div class="quote-card">
+    <div class="quote-text">"Loving someone truly means staying — not only when it is easy, but especially when it is not." 💕</div>
+  </div>
+
+  <div class="sign-off">
+    <div class="sign-text">
+      With all my heart, all my honesty, and everything I have —
+      <span class="sign-name">Yours always, Vishal 🌹</span>
+    </div>
+  </div>
+
+  <div class="btn-wrap">
+    <button class="yes-btn btn-primary" onclick="onYes('forgive')">💖 I Forgive You, Vishal 💖</button>
+    <button class="yes-btn btn-secondary" onclick="onYes('fresh')">🌸 Let's Start Fresh Together 🌸</button>
+  </div>
+
+  <div class="response" id="resp">
+    <div class="response-text" id="resp-title">🎉 You have no idea how happy you just made me! 🎉</div>
+    <div class="response-sub" id="resp-sub">I promise I will never give you a reason to regret this. 💕<br>Together. Forever. I love you, Ishika. Always. 🌹</div>
+  </div>
+
+  <div class="footer">With love, Vishal 🌹</div>
+</div>
+
+<script>
+const canvas=document.getElementById('c');
+const ctx=canvas.getContext('2d');
+let W,H;
+function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;}
+resize();
+window.addEventListener('resize',resize);
+const stars=Array.from({length:220},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.6+0.3,alpha:Math.random(),speed:Math.random()*0.004+0.001,pink:Math.random()>0.65}));
+const hearts=Array.from({length:14},mkHeart);
+function mkHeart(){return{x:Math.random(),y:Math.random()+1,size:Math.random()*9+4,speed:Math.random()*0.7+0.25,drift:Math.random()*0.5-0.25,alpha:Math.random()*0.35+0.08};}
+function drawHeart(x,y,s,a){
+  ctx.save();ctx.globalAlpha=a;ctx.fillStyle='#ff3088';ctx.beginPath();
+  ctx.translate(x,y);ctx.scale(s*0.1,s*0.1);
+  ctx.moveTo(0,-6);ctx.bezierCurveTo(6,-12,18,-6,18,2);ctx.bezierCurveTo(18,10,0,20,0,20);ctx.bezierCurveTo(0,20,-18,10,-18,2);ctx.bezierCurveTo(-18,-6,-6,-12,0,-6);
+  ctx.fill();ctx.restore();
+}
+function animate(){
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle='#06000f';ctx.fillRect(0,0,W,H);
+  stars.forEach(s=>{
+    s.alpha+=(Math.random()>0.5?1:-1)*s.speed;
+    s.alpha=Math.max(0.08,Math.min(1,s.alpha));
+    ctx.beginPath();ctx.arc(s.x*W,s.y*H,s.r,0,Math.PI*2);
+    ctx.fillStyle=s.pink?'#ffaadd':'#ffffff';
+    ctx.globalAlpha=s.alpha;ctx.fill();
+  });
+  ctx.globalAlpha=1;
+  hearts.forEach(h=>{
+    drawHeart(h.x*W,h.y*H,h.size,h.alpha);
+    h.y-=h.speed/H;h.x+=h.drift/W;
+    if(h.y<-0.05){h.y=1.05;h.x=Math.random();}
+  });
+  requestAnimationFrame(animate);
+}
+animate();
+function onYes(type){
+  const t=document.getElementById('resp-title');
+  const s=document.getElementById('resp-sub');
+  if(type==='fresh'){
+    t.textContent='🌸 A beautiful new beginning! 🌸';
+    s.innerHTML='Fresh starts are the most beautiful kind of love. I promise to deserve this every single day. 💕<br>Together. Forever. I love you, Ishika. Always. 🌹';
+  }
+  document.getElementById('resp').style.display='block';
+  document.querySelectorAll('.yes-btn').forEach(b=>b.style.display='none');
+  for(let i=0;i<28;i++)hearts.push({x:Math.random(),y:Math.random()*0.3+0.7,size:Math.random()*14+6,speed:Math.random()*2+1,drift:Math.random()-0.5,alpha:0.6});
+}
+</script>
+</body>
+</html>
